@@ -1,0 +1,39 @@
+---
+title: "Yesterday's Best Days"
+subtitle: "Holding on to the moments that matter!"
+format:
+  html:
+    toc: true
+    code-fold: true
+    page-layout: full
+---
+
+## 🏆 High School Memories (2023-2024)
+
+Throughout my school days, I always focussed on holistic development and participated in multiple activities. Academically, I was recognized in my class. My Team was the winner in many of the school activities. I won the **"Mr. Miracle"** title in my class and that remains one of my most cherished memories in high school.
+
+| Image | Description |
+| :---: | :--- |
+| ![Awarded Merit Certificate for being among the Top 3 students in high school](class-topper-X.jpg){width=300} | **Top 3 students in Academics**<br> 2023[Class IX]: Govind, Swapnil, I (R to L)  |
+| ![Won the Most popular face of the year in Class IX](class-famous-IX.jpg){width=300} | **Mr Miracle**<br> 2023[Class IX]: Mr and Ms Miracle of Class with the best gang |
+| ![Student council Investiture ceremony](investiture-ceremony-X.jpg){width=300} |**Investiture ceremony 2023**<br> 2023[ Class X]: Taking Oath as the IT secretary, Red House |
+| ![Team award Best Shark Tank](shark-tank-X.jpg){width=300} | Team award: **Winning Team in Shark Tank**<br> 2024[Class X]: My Team, My Strength |
+| ![Team award, Best Best of Waste](class-act-X.jpg){width=300} |**Best Team Award Again**<br> 2024[Class X]: My Team, Best Team|
+| ![With My Beloved Class Teacher](ClassTeacher-X.jpg){width=300} | **Graduation Day with My Beloved Class Teacher**<br> 2024[Class X]: Emotional Moment, Will Miss my Best days in school!|
+
+---
+
+## 👶 Early Childhood Memory
+
+The IPL fan in a younger me ! This photo of mine was captured by an unknown photographer at the Chinnaswamy cricket stadium, Bangalore and appeared in an Indian English daily.
+
+<div class="quarto-figure quarto-figure-center">
+  <figure>
+    <p><img src="cricket-fan.jpg" class="img-fluid" alt="My photo in one the the newspapers" width="300"></p>
+    <figcaption class="caption-with-url">
+      <!--[Read the article here](https://abc.com) -->
+    </figcaption>
+  </figure>
+</div>
+
+---

@@ -1,0 +1,76 @@
+# This file controls the settings for your Quarto template from www.marvinschmitt.com
+
+# website settings
+website:
+  title: "Ishaan"                                # Your name
+ # description: "Ishaan is a Grade XII student from DPS East Bangalore,India "   # A brief slogan (optional)
+ # image: img/my_image_new.jpg
+  
+  favicon: img/favicon.png   #IM: TODO
+  
+  # start of the navigation bar at the top of the website
+  navbar:
+    pinned: true
+    logo: /img/logo.png       #IM: TODO
+    
+    # your sub-pages
+    left:
+      - text: "Curriculum Vitae"
+        href: cv/index.qmd
+      - text: "Blog"
+        href: blog/index.qmd
+      - text: "Memories"
+        href: about/index.qmd
+      - text: "Hobbies"
+        href: hobbies/index.qmd
+    
+    
+    # your social media handles
+    right:
+     # - icon: twitter
+     #   href: https://twitter.com/       #IM: TODO
+      - icon: youtube
+        href: https://www.youtube.com/ #IM: TODO : Youtube
+      - icon: envelope
+        aria-label: email
+        href: "mailto:ishaanmukherjee2024@gmail.com"  
+  
+  
+
+# Don't touch unless you know what you are doing :) ------------
+  search: 
+    location: navbar
+    type: textbox
+  page-footer: 
+    left: |
+      <span class="faux-block">&#169; Ishaan Mukherjee </span>
+    #center: |
+    #  <span class="faux-block"><a href="https://www.marvinschmitt.com/blog/website-tutorial-quarto/">View the tutorial for this template!</a></span>
+    #right: |
+    # <span class="faux-block"><a href="https://github.com/marvinschmitt/quarto-website-template/">View source on GitHub</a></span>
+
+project:
+  type: website
+  output-dir: docs
+
+  preview: 
+    port: 22222
+    browser: true
+    watch-inputs: true
+    navigate: true
+
+execute:
+  freeze: true
+
+format:
+  html:
+    fontsize: 1.1em
+    theme: 
+      - pulse
+      - html/styles.scss
+    toc: false
+    code-link: true
+    anchor-sections: true
+    fig-cap-location: margin
+    reference-location: margin
+    footnotes-hover: true

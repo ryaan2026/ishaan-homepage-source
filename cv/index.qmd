@@ -1,0 +1,34 @@
+## **Ishaan Mukherjee** 🧑‍💻 {style="text-align: left;"}
+
+::: {style="text-align: left; margin-top: -30px;"}
+**Homepage:** [<i class="bi bi-globe"></i>](https://im-homepage-c2233d.gitlab.io/) **Email:** [<i class="bi bi-envelope-fill"></i>](mailto:ishaanmukherjee2024@gmail.com@gmail.com)
+:::
+
+---
+
+### 🎓 Education
+* **CBSE Class XII (2025):** Received Academic Merit Certificate from Allen Career Institute for consistent academic performance in Maths, Physics, and Chemistry (Class XI-XII).
+* **CBSE Class X (2024):** 96% marks in aggregate with A1 grades in English, Physics, Chemistry, Mathematics, Artificial Intelligence and Hindi.
+
+---
+
+### ✨ Achievements
+#### Academic & Research 
+* **Mathematics Olympiad:** Qualified for the Regional Mathematics Olympiad (RMO) in 2024-25. Among top 10% of students nationally in the Indian Olympiad Qualifier in Mathematics (IOQM) for 2024-25.
+* **Research Publication:** Published a paper _Real-Time Image Recognition for Retail Checkout_ on Artificial Intelligence and Machine Learning in the International Journal of Innovative Research in Science, Engineering and Technology (IJIRSET), 2024.
+* **National Merit Certificate In Maths:** Awarded Certificate of Special Appreciation for the Aryabhatta National Maths Competition - 2024 (All India Rank 387).
+
+#### Leadership & Extracurricular
+
+* **School Student Council:** Served as a _Member of the Information Technology Committee_ in the DPS Student Council 2023-24.  
+* **Inter School Fest:** 
+    - Member of the _Social Media Core Team_ for the annual inter-school literary and cultural festival, _Invictus 2023_  
+    - Produced the soundtrack for the Hindi Mime event, _Invictus 2023_ 
+
+---
+
+### 🛠️ Technical Skills
+
+* **Python, MySQL**
+
+---

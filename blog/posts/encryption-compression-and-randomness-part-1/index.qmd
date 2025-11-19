@@ -1,0 +1,234 @@
+---
+title: "Encryption, Compression and Randomness - Part 1"
+date: "2013-08-27"
+resources:
+  - "images/*"
+categories: [maths, security]
+---
+
+One often comes across situations where data has to be compressed for size reduction and also encrypted for security. But should you first compress and then encrypt ? Or should it be done in reverse i.e. encrypt and then compress ?
+
+If you are using an encrypted transport like https, you don’t have to think much about this. You would usually compress the data and then transfer it over https with the _Content-Type_ header set to something like _application/zip_ or _application/x-gzip_ or even _application/octet-stream_.  So the data ends up being first compressed by the application and then encrypted using the SSL/TLS layer.
+
+But is compression followed by encryption the right way to do it ?
+
+Yes, it is. And the reason is that encryption increases the "randomness" of the data making it more difficult to compress. Compression algorithms reduce statistical redundancy by encoding repeated patterns efficiently. When the randomness increases, it is harder to find patterns and repetitions and compression is not as effective.
+
+It may be a good idea to try some quick samples. The examples here are shown for Mac OS X where OpenSSL is installed. Similar commands will work on Linux.
+
+[Macbeth.txt](Macbeth.txt) contains the text of Shakespeare's play _Macbeth_. Its size is 100129 bytes.
+
+```bash
+> ls -log Macbeth.txt 
+-rw-r--r--  1 100129 Aug 19 05:18 Macbeth.txt
+```
+
+Let us compress it and then encrypt it. Then we will print the sizes of the output after each operation.
+
+```bash
+> gzip -c Macbeth.txt > Macbeth.txt.gz
+```
+
+We want to retain the original Macbeth.txt and so we make use of the \-c option to gzip which writes to stdout.
+
+We will need an encryption password and we attempt to select a good quality one by generating a 15 bit (pseudo)random number and encoding it as a base64 string. This password will be used for all our subsequent encryption and decryption operations.
+
+```bash
+> openssl rand -base64 15 
+WV+V+4LW9y7d8dDFlWYX
+```
+
+Next we encrypt the compressed file using AES-256.
+
+```bash
+> openssl enc -aes-256-cbc -salt -in Macbeth.txt.gz -out Macbeth.txt.gz.enc 
+enter aes-256-cbc encryption password: 
+Verifying - enter aes-256-cbc encryption password:
+```
+
+Before going further, it is good to verify that we are able to decrypt and gunzip the resulting file and get back the text of _Macbeth_. That would make sure our operations worked correctly.
+
+```bash
+> openssl enc -aes-256-cbc -d -in Macbeth.txt.gz.enc -out /tmp/Macbeth.txt.gz 
+enter aes-256-cbc decryption password: 
+> gunzip /tmp/Macbeth.txt.gz 
+> diff Macbeth.txt /tmp/Macbeth.txt 
+>
+```
+
+The diff shows no output and so things look good.
+
+Now we look at the sizes after compression (.gz) followed by encryption (.gz.enc)
+
+```bash
+> ls -log Macbeth.txt 
+-rw-r--r--  1 100129 Aug 23 15:40 Macbeth.txt 
+-rw-r--r--  1  41468 Aug 23 15:40 Macbeth.txt.gz 
+-rw-r--r--  1  41488 Aug 23 15:47 Macbeth.txt.gz.enc
+```
+
+We see that the compression reduced the size to roughly 41% and the subsequent encryption added only 20 more bytes. Symmetric block ciphers like AES work by generating pseudo-random permutations (bijective self mapping) over the set of values of an input block. They do not cause an increase in size beyond the bytes required for padding the last block and adding a header with randomization params that are needed for decryption (e.g. salt in AES).
+
+_Note:_ The 8 byte salt is actually present in a 16 byte header that starts with the 8 byte string Salted\_\_. This can be seen by opening the encrypted file in a text editor. The password is used to generate the encryption key and the IV (initialization vector) for encryption and decryption.
+
+_So the compressed encrypted output is about 41% of the input._
+
+Let us see what happens if we do the encryption first and do the compression after that.
+
+```bash
+> openssl enc -aes-256-cbc -salt -in Macbeth.txt -out Macbeth.txt.enc 
+enter aes-256-cbc encryption password: 
+Verifying - enter aes-256-cbc encryption password: 
+> gzip -c Macbeth.txt.enc > Macbeth.txt.enc.gz
+```
+
+```bash
+> ls -log Macbeth.txt
+
+-rw-r--r--  1 100129 Aug 23 15:40 Macbeth.txt
+-rw-r--r--  1 100160 Aug 23 15:50 Macbeth.txt.enc
+-rw-r--r--  1 100214 Aug 23 15:50 Macbeth.txt.enc.gz
+-rw-r--r--  1  41468 Aug 23 15:40 Macbeth.txt.gz
+-rw-r--r--  1  41488 Aug 23 15:47 Macbeth.txt.gz.enc
+```
+
+In this case, the encryption added 31 bytes but the subsequent compression did not live up to its name and ended up _adding_ a further 54 bytes.
+
+_Clearly this is not efficient - the overall result was not any reduction in size at all but a small increase instead._
+
+Looks like the compression failed to find enough patterns to reduce redundancy due to the randomness of the encrypted input. But can we try and get a better feel for what is going on ? Maybe some visual representations could help.
+
+Making use of the techniques described in [Roland's home page](http://rsmith.home.xs4all.nl/howto/fun-with-encryption-and-randomness.html) (which make use of a Python script and ImageMagick), we will try to do some visuals. For each of the three i.e. original text (Macbeth.txt), its compression (Macbeth.txt.gz) and its encryption (Macbeth.txt.enc), we will generate :-  
+i) a frequency distribution of the numeric values of the bytes (0 - 255)  
+ii) an image representation of the bitstream - by showing white and black pixels for 1 and 0 bit values. 
+
+For ii), the pixels are laid out as horizontal lines, one below the other, so as to give rise to a square of dimensions n x n pixels. It is good to make n a multiple of 8 so that bytes align below one another. To make this happen,  we have to select n  as the highest multiple of 8 that is less than the square root of 8\*N where N is the number of bytes in the file. In Java, this would be int n = ( ( (int) Math.pow( 8\*N, 0.5) ) / 8 ) \* 8 and in Python it can be done as n = 8 \* (int(math.sqrt(8\*N))/8).
+
+First we look at i), i.e. frequency distribution of byte values, for the three files.
+
+1\. Macbeth.txt: For the plain text file, we can see highest peaks at 32 (space), 101 (small letter e), 116 (small letter t) and so on, in line with character frequencies in English text. Also there is nothing above 127 since this is ASCII text.
+
+[![](images/f17e8-hist-macbeth-txt.png?w=300)](images/f17e8-hist-macbeth-txt.png)
+
+2\. Macbeth.txt.gz: For the compressed file, the spread is smoother and the full range of  byte values is seen.
+
+[![](images/a624b-hist-macbeth-txt-gz.png?w=300)](images/a624b-hist-macbeth-txt-gz.png)
+
+3\. Macbeth.txt.enc: The encrypted file shows a distribution that is much closer to uniform.
+
+[![](images/6a1b8-hist-macbeth-txt-enc.png?w=300)](images/6a1b8-hist-macbeth-txt-enc.png)
+
+Next we look at ii) i.e. image representations of the bitstreams for each of the three files.
+
+1\. Macbeth.txt  (n=888)
+
+Here is the top left 1/16th portion of the image representation of the file's bitstream produced by cropping the image at 1/4th of its width and 1/4th of its height. It is generated using   
+```bash
+> convert -size 888x888 mono:Macbeth.txt -crop 222x222+0+0 Macbeth.txt-mono-cropped.png
+```
+  
+<table class="tr-caption-container" style="margin-left:auto;margin-right:auto;text-align:center" cellspacing="0" cellpadding="0" align="center"><tbody><tr><td style="text-align:center"><a style="margin-left:auto;margin-right:auto" href="images/433cc-macbeth-txt-mono-cropped.png"><img src="images/433cc-macbeth-txt-mono-cropped.png" border="0"></a></td></tr><tr><td class="tr-caption" style="text-align:center">Macbeth.txt-mono-cropped.png</td></tr></tbody></table>
+
+The full image, generated using  
+```bash
+> convert -size 888x888 mono:Macbeth.txt Macbeth.txt-mono.png  
+```
+is available [here](images/Macbeth.txt-mono.png?attredirects=0).
+
+2\. Macbeth.txt.gz (n = 568) Below is the top left 1/16th of the image representation of the file bitstream that was produced using  
+```bash
+> convert -size 568x568 mono:Macbeth.txt -crop 142x142+0+0 Macbeth.txt.gz-mono-cropped.png  
+```
+ 
+<table class="tr-caption-container" style="margin-left:auto;margin-right:auto;text-align:center" cellspacing="0" cellpadding="0" align="center"><tbody><tr><td style="text-align:center"><a style="margin-left:auto;margin-right:auto" href="images/efac2-macbeth-txt-gz-mono-cropped.png"><img src="images/efac2-macbeth-txt-gz-mono-cropped.png" border="0"></a></td></tr><tr><td class="tr-caption" style="text-align:center">Macbeth.txt.gz-mono-cropped.png</td></tr></tbody></table>
+
+The full image generated using  
+```bash
+> convert -size 568x568 mono:Macbeth.txt.gz Macbeth.txt.gz-mono.png  
+```
+is [here](images/Macbeth.txt.gz-mono.png) .
+
+3\. Macbeth.txt.enc (n=888) The 1/16th top left portion can be produced using  
+```bash
+> convert -size 888x888 mono:Macbeth.txt.enc -crop 222x222+0+0 Macbeth.txt.enc-mono-cropped.png  
+```
+
+<table class="tr-caption-container" style="margin-left:auto;margin-right:auto;text-align:center" cellspacing="0" cellpadding="0" align="center"><tbody><tr><td style="text-align:center"><a style="margin-left:auto;margin-right:auto" href="images/99db3-macbeth-txt-enc-mono-cropped.png"><img src="images/99db3-macbeth-txt-enc-mono-cropped.png" border="0"></a></td></tr><tr><td class="tr-caption" style="text-align:center">Macbeth.txt.enc-mono-cropped.png</td></tr></tbody></table>
+
+And the full image generated using  
+```bash
+> convert -size 888x888 mono:Macbeth.txt.enc Macbeth.txt.enc-mono.png  
+```
+is [here](images/Macbeth.txt.enc-mono.png).
+
+What do we observe from the images in the above three cases ?
+
+When we look at either the cropped images or the full-sized ones for Macbeth.txt and Macbeth.txt.gz, we find that they look very much like scaled versions of one another, and there are clear patterns of ridges and furrows in the vertical direction. The compression of the file seems to have resulted in a compression of the visual representation as our eyes perceive it - this is indeed somewhat fascinating !
+
+But when we look at the cropped or full-sized images for Macbeth.txt and Macbeth.txt.enc, we clearly see that the encrypted version gets rid of the visual patterns and makes it look like uniform noise.
+
+As a final activity, we dump pseudo-random bytes from /dev/urandom and plot the byte value frequency distribution and the bitstream images. This would let us see what good quality random data looks like. We would expect it to be pretty similar to what we got for Macbeth.txt.enc.
+
+There are differences between /dev/urandom and /dev/random on Linux (not on Mac OS X) but that is a long story for another day.
+
+The data file is created using  
+```bash
+> dd if=/dev/urandom bs=1k count=1k of=urandom\_output  
+```
+This produces 1MB of random data in urandom\_output.
+
+The frequency distribution is very close to uniform, in fact much closer to what we got with Macbeth.txt.enc.
+
+[![](images/006c7-hist-urandom_output.png?w=300)](images/006c7-hist-urandom_output.png)
+
+n can be computed to be 2896 and the cropped 1/64th top left section generated using  
+```bash
+> convert -size 2896x2896 mono:urandom_output -crop 362x362+0+0 urandom_output-mono-cropped.png  
+```
+is shown below.
+
+<table class="tr-caption-container" style="margin-left:auto;margin-right:auto;text-align:center" cellspacing="0" cellpadding="0" align="center"><tbody><tr><td style="text-align:center"><a style="margin-left:auto;margin-right:auto" href="images/ee398-urandom_output-mono-cropped.png"><img src="images/ee398-urandom_output-mono-cropped.png?w=300" width="320" height="320" border="0"></a></td></tr><tr><td class="tr-caption" style="text-align:center">urandom_output-mono-cropped.png</td></tr></tbody></table>
+
+We did not list entropies and other statistical measures of randomness so far. But that can be done too using the [ENT utility](https://calomel.org/entropy_random_number_generators.html) which runs a number of statistical tests on data files at the byte level. More details are explained in the [ENT page](https://calomel.org/entropy_random_number_generators.html). We do not get into the details here but from the outputs shown below, it can be seen that these measures are consistent with what we have seen so far.
+
+```bash
+> ent Macbeth.txt    
+Entropy = 4.768412 bits per byte.  
+Optimum compression would reduce the size of this 100129 byte file by 40 percent.  
+Chi square distribution for 100129 samples is 1324655.46, and randomly would exceed this value less than 0.01 percent of the times.  
+Arithmetic mean value of data bytes is 87.9000 (127.5 = random).  
+Monte Carlo value for Pi is 4.000000000 (error 27.32 percent).  
+Serial correlation coefficient is -0.001562 (totally uncorrelated = 0.0).  
+```
+  
+```bash
+>  ent Macbeth.txt.gz  
+Entropy = 7.992967 bits per byte.  
+Optimum compression would reduce the size of this 41468 byte file by 0 percent.  
+Chi square distribution for 41468 samples is 405.21, and randomly would exceed this value less than 0.01 percent of the times.  
+Arithmetic mean value of data bytes is 128.2851 (127.5 = random).  
+Monte Carlo value for Pi is 3.138764289 (error 0.09 percent).  
+Serial correlation coefficient is 0.007875 (totally uncorrelated = 0.0).  
+```
+  
+```bash
+> ent Macbeth.txt.enc  
+Entropy = 7.998104 bits per byte.  
+Optimum compression would reduce the size of this 100160 byte file by 0 percent.  
+Chi square distribution for 100160 samples is 262.74, and randomly would exceed this value 35.61 percent of the times.  
+Arithmetic mean value of data bytes is 127.8811 (127.5 = random).  
+Monte Carlo value for Pi is 3.120349847 (error 0.68 percent).  
+Serial correlation coefficient is -0.002324 (totally uncorrelated = 0.0).  
+```
+  
+```bash
+> ent urandom_output  
+Entropy = 7.999864 bits per byte.  
+Optimum compression would reduce the size of this 1048576 byte file by 0 percent.  
+Chi square distribution for 1048576 samples is 197.19, and randomly would exceed this value 99.71 percent of the times.  
+Arithmetic mean value of data bytes is 127.5124 (127.5 = random).  
+Monte Carlo value for Pi is 3.140430986 (error 0.04 percent).  
+Serial correlation coefficient is -0.000428 (totally uncorrelated = 0.0).  
+```
+  
+In [Part 2](../encryption-compression-and-randomness-part-2/), we will try similar things on a simple binary input.

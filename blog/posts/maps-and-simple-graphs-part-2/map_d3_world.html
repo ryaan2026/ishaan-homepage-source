@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>World Map Connected Components with Plotly.js</title>
+    <!-- Load D3, TopoJSON, and DataMaps libraries -->
+    <script src="https://d3js.org/d3.v3.min.js"></script>
+    <script src="https://d3js.org/topojson.v1.min.js"></script>
+    <script src="https://datamaps.github.io/scripts/datamaps.world.min.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+        }
+        #map-container {
+            width: 90%;
+            max-width: 1000px;
+            height: 600px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1 id="main-title">Connected Components of World Countries</h1>
+<div id="map-container"></div>
+
+<script>
+    // Use a D3 categorical color scale
+    const colorScale = d3.scale.category20();
+    const mapData = {}; // This will hold the data for each country
+    const fills = { defaultFill: '#ABDDA4' }; // Start with the default fill
+
+    // Load the connected components data
+    d3.csv("../maps-and-simple-graphs-part-1/output/cc_world.txt", function(error, rows) {
+        if (error) {
+            console.error("Error loading CSV data:", error);
+            document.getElementById('map-container').innerText = 'Error: Could not load map data.';
+            return;
+        }
+
+        // Process the data into the format required by DataMaps
+        rows.forEach(function(d) { 
+            const componentKey = `Component ${d.ccid}`;
+            // If we haven't seen this component ID yet, add its color to our fills object
+            if (!fills[componentKey]) {
+                fills[componentKey] = colorScale(d.ccid);
+            }
+            // For each country, store its data and the key to its color
+            mapData[d.country] = {
+                componentId: +d.ccid,
+                fillKey: componentKey
+            };
+        });
+
+        // Create the DataMap instance
+        new Datamap({
+            element: document.getElementById('map-container'),
+            scope: 'world',
+            projection: 'mercator',
+            fills: fills, // Use our dynamically generated fills object
+            data: mapData,
+            geographyConfig: {
+                popupTemplate: function(geo, data) {
+                    if (data) {
+                        return `<div class="hoverinfo"><strong>${geo.properties.name}</strong><br/>Component ID: ${data.componentId}</div>`;
+                    }
+                    return `<div class="hoverinfo"><strong>${geo.properties.name}</strong><br/>No data</div>`;
+                },
+                borderColor: '#666666',
+                highlightFillColor: '#EAA9A8',
+                highlightBorderColor: 'rgba(0, 0, 0, 0.5)'
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
