@@ -1,6 +1,6 @@
 ---
 title: "Taj tessellations"
-date: "2022-06-01"
+date: "2019-06-01"
 resources:
   - "images/*"
 categories: [maths]
