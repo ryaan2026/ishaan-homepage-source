@@ -1,13 +1,13 @@
 ## **Ishaan Mukherjee** 🧑‍💻 {style="text-align: left;"}
 
 ::: {style="text-align: left; margin-top: -30px;"}
-**Homepage:** [<i class="bi bi-globe"></i>](https://im-homepage-c2233d.gitlab.io/) **Email:** [<i class="bi bi-envelope-fill"></i>](mailto:ishaanmukherjee2024@gmail.com@gmail.com)
+**Homepage:** [<i class="bi bi-globe"></i>](https://im-homepage-c2233d.gitlab.io/) **Email:** [<i class="bi bi-envelope-fill"></i>](mailto:ishaanmukherjee24@gmail.com@gmail.com)
 :::
 
 ---
 
 ### 🎓 Education
-* **CBSE Class XII (2025):** Received Academic Merit Certificate from Allen Career Institute for consistent academic performance in Maths, Physics, and Chemistry (Class XI-XII).
+* **CBSE Class XI (2025):** Received Academic Merit Certificate from Allen Career Institute for consistent academic performance in Maths, Physics, and Chemistry (Class XI-XII).
 * **CBSE Class X (2024):** 96% marks in aggregate with A1 grades in English, Physics, Chemistry, Mathematics, Artificial Intelligence and Hindi.
 
 ---

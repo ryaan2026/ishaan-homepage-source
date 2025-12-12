@@ -30,10 +30,10 @@ website:
      # - icon: twitter
      #   href: https://twitter.com/       #IM: TODO
       - icon: youtube
-        href: https://www.youtube.com/ #IM: TODO : Youtube
+        href: https://www.youtube.com/@MelodIshaan #IM: TODO : Youtube
       - icon: envelope
         aria-label: email
-        href: "mailto:ishaanmukherjee2024@gmail.com"  
+        href: "mailto:ishaanmukherjee24@gmail.com"  
   
   
 

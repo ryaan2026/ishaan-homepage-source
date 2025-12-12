@@ -8,15 +8,15 @@ about:
   image-width: 15em
   id: about-block
   links:
-    - icon: github
-      text: Github
-      href: https://github.com/
+   ## - icon: github
+   ##   text: Github
+   ##   href: https://github.com/
     - icon: youtube
       text: Youtube
-      href: https://www.youtube.com/
+      href: https://www.youtube.com/@MelodIshaan/
     - icon: envelope
       text: Email
-      href: "mailto:ishaanmukherjee2024@gmail.com"  
+      href: "mailto:ishaanmukherjee24@gmail.com"  
 ---
 ::: {#about-block}
 I am **Ishaan Mukherjee**, a high schooler from Bangalore India who is very passionate about **tech, math, and science**. Over the years, I have dedicated myself to understand the various aspects in the world of mathematics and science. Apart from academics, I try my hand at making some decent **music** and, of course, **coding**. 
