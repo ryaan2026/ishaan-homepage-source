@@ -1,4 +1,108 @@
+<!-- ---
+title: "My Musical Compositions"
+format: html
 ---
-title: "To be updated soon ..Stay tuned.."
----
-A dedicated musical composer, I am in the process of creating a YouTube channel to showcase my portfolio of original works. This page will be updated shortly with direct links to all my compositions. 
+-->
+###         My Musical Compositions
+::: {#featured-video-container}
+<iframe width="560" height="315" src="https://www.youtube.com/embed/aUACn6KmXfI" 
+  title="Featured YouTube video player" frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen>
+</iframe>
+:::
+#### View More .. 
+::: {#thumbnail-gallery}
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/v1ZtB8eUVbg/hqdefault.jpg" onclick="loadVideo('v1ZtB8eUVbg')" alt="Thumbnail 1">
+  <p>Revive</p>
+</div>
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/ed1fZLZX5BM/hqdefault.jpg" onclick="loadVideo('ed1fZLZX5BM')" alt="Thumbnail 1">
+  <p>Sparkle</p>
+</div>
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/aUACn6KmXfI/hqdefault.jpg" onclick="loadVideo('aUACn6KmXfI')" alt="Thumbnail 2">
+  <p>Enliven</p>
+</div>
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/FBeGj0c9bvY/hqdefault.jpg" onclick="loadVideo('FBeGj0c9bvY')" alt="Thumbnail 3">
+  <p>Relax</p>
+</div>
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/v38nr_b_LjA/hqdefault.jpg" onclick="loadVideo('v38nr_b_LjA')" alt="Thumbnail 4">
+  <p>Enjoy</p>
+</div>
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/k_khkRzIxJ8/hqdefault.jpg" onclick="loadVideo('k_khkRzIxJ8')" alt="Thumbnail 4">
+  <p>Heal</p>
+</div>
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/6qhjFKPYtwE/hqdefault.jpg" onclick="loadVideo('6qhjFKPYtwE')" alt="Thumbnail 4">
+  <p>Revamp</p>
+</div>
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/2Z8jFkS6xHw/hqdefault.jpg" onclick="loadVideo('2Z8jFkS6xHw')" alt="Thumbnail 4">
+  <p>Decipher</p>
+</div>
+<div class="thumbnail-item">
+  <img src="https://i.ytimg.com/vi/_RS-9q-WIU8/hqdefault.jpg" onclick="loadVideo('_RS-9q-WIU8')" alt="Thumbnail 4">
+  <p>Meditate</p>
+</div>
+:::
+
+<script>
+// JavaScript function to update the main video player
+function loadVideo(videoId) {
+    const videoContainer = document.getElementById('featured-video-container');
+    videoContainer.innerHTML = `
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+        title="Featured YouTube video player" frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    `;
+}
+</script>
+
+<style>
+/* CSS for the horizontal scrolling bar */
+#thumbnail-gallery {
+  display: flex; /* Arranges items in a row */
+  overflow-x: scroll; /* Enables horizontal scrolling */
+  overflow-y: hidden; /* Hides vertical scroll bar */
+  white-space: nowrap; /* Prevents thumbnails from wrapping to the next line */
+  padding: 10px 0; /* Add some vertical padding */
+  border: 1px solid #ccc; /* Optional border for visual separation */
+  border-radius: 5px;
+  max-width: 100%; /* Ensure it fits within the document width */
+  margin-top: 20px;
+  cursor: grab; /* Indicate scrollability */
+}
+
+.thumbnail-item {
+  flex-shrink: 0; /* Prevents items from shrinking */
+  width: 200px; /* Fixed width for each thumbnail block */
+  margin-right: 15px; /* Space between thumbnails */
+  text-align: center;
+  user-select: none; /* Prevent text selection */
+}
+
+.thumbnail-item img {
+  width: 100%;
+  height: auto;
+  cursor: pointer; /* Change cursor on hover */
+  border-radius: 5px;
+  transition: transform 0.2s; /* Smooth hover effect */
+}
+
+.thumbnail-item img:hover {
+  transform: scale(1.05);
+}
+
+.thumbnail-item p {
+  font-size: 0.9em;
+  margin-top: 5px;
+  white-space: normal; /* Allow text wrapping for titles */
+}
+</style>
