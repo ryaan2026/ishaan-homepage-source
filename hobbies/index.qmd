@@ -5,7 +5,7 @@ format: html
 -->
 ###         My Musical Compositions
 ::: {#featured-video-container}
-<iframe width="560" height="315" src="https://www.youtube.com/embed/aUACn6KmXfI" 
+<iframe width="100%" height="auto" padding-bottom = "56.25%" src="https://www.youtube.com/embed/aUACn6KmXfI" 
   title="Featured YouTube video player" frameborder="0" 
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
   allowfullscreen>
@@ -18,35 +18,35 @@ format: html
   <p>Revive</p>
 </div>
 <div class="thumbnail-item">
-  <img src="https://i.ytimg.com/vi/ed1fZLZX5BM/hqdefault.jpg" onclick="loadVideo('ed1fZLZX5BM')" alt="Thumbnail 1">
+  <img src="https://i.ytimg.com/vi/ed1fZLZX5BM/hqdefault.jpg" onclick="loadVideo('ed1fZLZX5BM')" alt="Thumbnail 2">
   <p>Sparkle</p>
 </div>
 <div class="thumbnail-item">
-  <img src="https://i.ytimg.com/vi/aUACn6KmXfI/hqdefault.jpg" onclick="loadVideo('aUACn6KmXfI')" alt="Thumbnail 2">
+  <img src="https://i.ytimg.com/vi/aUACn6KmXfI/hqdefault.jpg" onclick="loadVideo('aUACn6KmXfI')" alt="Thumbnail 3">
   <p>Enliven</p>
 </div>
 <div class="thumbnail-item">
-  <img src="https://i.ytimg.com/vi/FBeGj0c9bvY/hqdefault.jpg" onclick="loadVideo('FBeGj0c9bvY')" alt="Thumbnail 3">
+  <img src="https://i.ytimg.com/vi/FBeGj0c9bvY/hqdefault.jpg" onclick="loadVideo('FBeGj0c9bvY')" alt="Thumbnail 4">
   <p>Relax</p>
 </div>
 <div class="thumbnail-item">
-  <img src="https://i.ytimg.com/vi/v38nr_b_LjA/hqdefault.jpg" onclick="loadVideo('v38nr_b_LjA')" alt="Thumbnail 4">
+  <img src="https://i.ytimg.com/vi/v38nr_b_LjA/hqdefault.jpg" onclick="loadVideo('v38nr_b_LjA')" alt="Thumbnail 5">
   <p>Enjoy</p>
 </div>
 <div class="thumbnail-item">
-  <img src="https://i.ytimg.com/vi/k_khkRzIxJ8/hqdefault.jpg" onclick="loadVideo('k_khkRzIxJ8')" alt="Thumbnail 4">
+  <img src="https://i.ytimg.com/vi/k_khkRzIxJ8/hqdefault.jpg" onclick="loadVideo('k_khkRzIxJ8')" alt="Thumbnail 6">
   <p>Heal</p>
 </div>
 <div class="thumbnail-item">
-  <img src="https://i.ytimg.com/vi/6qhjFKPYtwE/hqdefault.jpg" onclick="loadVideo('6qhjFKPYtwE')" alt="Thumbnail 4">
+  <img src="https://i.ytimg.com/vi/6qhjFKPYtwE/hqdefault.jpg" onclick="loadVideo('6qhjFKPYtwE')" alt="Thumbnail 7">
   <p>Revamp</p>
 </div>
 <div class="thumbnail-item">
-  <img src="https://i.ytimg.com/vi/2Z8jFkS6xHw/hqdefault.jpg" onclick="loadVideo('2Z8jFkS6xHw')" alt="Thumbnail 4">
+  <img src="https://i.ytimg.com/vi/2Z8jFkS6xHw/hqdefault.jpg" onclick="loadVideo('2Z8jFkS6xHw')" alt="Thumbnail 8">
   <p>Decipher</p>
 </div>
 <div class="thumbnail-item">
-  <img src="https://i.ytimg.com/vi/_RS-9q-WIU8/hqdefault.jpg" onclick="loadVideo('_RS-9q-WIU8')" alt="Thumbnail 4">
+  <img src="https://i.ytimg.com/vi/_RS-9q-WIU8/hqdefault.jpg" onclick="loadVideo('_RS-9q-WIU8')" alt="Thumbnail 9">
   <p>Meditate</p>
 </div>
 :::
@@ -56,7 +56,7 @@ format: html
 function loadVideo(videoId) {
     const videoContainer = document.getElementById('featured-video-container');
     videoContainer.innerHTML = `
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+      <iframe width="100%" height="auto" padding-bottom = "56.25%"  src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
         title="Featured YouTube video player" frameborder="0" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
         allowfullscreen>
