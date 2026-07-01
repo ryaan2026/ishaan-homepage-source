@@ -19,7 +19,7 @@ about:
       href: "mailto:ishaanmukherjee24@gmail.com"  
 ---
 ::: {#about-block}
-I am **Ishaan Mukherjee**, a high school student from Bangalore, India who is very passionate about **tech, math, and science**. Over the years, I’ve enjoyed learning and exploring different aspects of mathematics and science.  Beyond academics, I try my hand at making some **music** and, of course, **coding**. 
+I am **Ishaan Mukherjee**, a first year college student from Bangalore, India who is very passionate about **tech, math, and science**. Over the years, I’ve enjoyed learning and exploring different aspects of mathematics and science.  Beyond academics, I try my hand at making some **music** and, of course, **coding**. 
 
 I invite you to explore my website. This is where I share a few of my favorite projects and explorations. Hope you find something here that inspires or interests you.
 
