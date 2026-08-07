@@ -160,9 +160,9 @@ The result is a hash map where each key points to a complete anagram group.
 **Example of the final data structure:**
 ```json
 {
-  "eilnst": ["listen", "silent"],
-  "opst": ["stop", "post", "spot", "tops"],
-  "ader": ["read", "dear", "dare"]
+  "eilnst":["elints","enlist","inlets","listen","silent","tinsel"],
+  "opst":["opts","post","pots","spot","stop","tops"],
+  "ader":["dare","dear","read"]
 }
 ```
 
