@@ -7,7 +7,7 @@
 ---
 
 ### 🎓 Education
-* **CBSE Class XI (2025):** Received Academic Merit Certificate from Allen Career Institute for consistent academic performance in Maths, Physics, and Chemistry (Class XI-XII).
+* **CBSE Class XII (2026):** 95% marks in aggregate with A1 grades in Physics, Chemistry, Mathematics and Computer Science.
 * **CBSE Class X (2024):** 96% marks in aggregate with A1 grades in English, Physics, Chemistry, Mathematics, Artificial Intelligence and Hindi.
 
 ---
@@ -31,6 +31,6 @@
 
 ### 🛠️ Technical Skills
 
-* **Python, MySQL**
+* **Python, MySQL**, **C**, **DSA**
 
 ---
